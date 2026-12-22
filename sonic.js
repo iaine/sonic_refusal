@@ -6,6 +6,12 @@ const MAX_BOOST = 100; // limit on that boost, so near-silence stays quiet
 
 let audioCtx = null; // one shared AudioContext, created on the first click
 
+//response text
+
+const lrussolo = `Noise triumphs and reigns supreme over the sensibility of men. (Luigi Russolo 1913)
+ Identify a family of noise. Master its mechanical / technical principles and build a machine.
+ Abandon Rhythm. Identify new noises. <a href="https://monoskop.org/File:Russolo_Luigi_The_Art_of_Noises.jpg">Art of Noises</a>`;
+
 async function sonic() {
   const model = document.getElementById("model").value;
   const button = document.getElementById("subbutton");
@@ -24,10 +30,13 @@ async function sonic() {
         setStatus("The microphone recorded only silence. Is the right one selected, and unmuted?");
       }
       await playback;
-    } else if (model === "noise") {
+    } else if (model === "russolo") {
+      //await noise();
+      respond(lrussolo);
+    }/*else if (model === "noise") {
       await noise();
       respond("noise is the refusal of sound");
-    }
+    }*/
   } catch (err) {
     console.error(err);
     setStatus("Something went wrong: " + err.message);
@@ -165,7 +174,7 @@ function respond(text) {
 
   const response = document.createElement("p");
   response.className = "response";
-  response.textContent = text;
+  response.innerHTML = text;
 
   conversation.append(response, newPrompt);
 }
