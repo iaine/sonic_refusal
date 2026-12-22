@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>Sonic AI</title>
+        <link rel="stylesheet" href="sonic.css" />
+        <script>
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            alert('Your browser does not support recording!');
+        }
+        </script>
+        <script src="sonic.js"></script>
+
+    </head>
+    <body>
+        <div id="body">
+            <div class="submit" id="conversation">
+                <p class="subtext"></p>
+            </div>
+                <p id="status" role="status"></p>
+                <select id="model">
+                    <option value="johncage">Sonnet.JohnCage</option>
+                    <option value="noise">Sonnet.Noise</option>
+                </select>
+                <button id="subbutton" type="button" onclick="sonic()">Submit</button>
+        </div>
+    </body>
+</html>

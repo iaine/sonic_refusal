@@ -1,0 +1,126 @@
+/* Change the whole mood from here. */
+:root {
+    --paper: #faf3e7;      /* a paler blanchedalmond */
+    --sheet: #fffdf8;
+    --ink: #2f2923;
+    --quiet-ink: #75695c;
+    --line: #dccfbb;
+    --clay: #a4472b;       /* your brown, warmed up */
+    --clay-dark: #86371f;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.5 var(--sans);
+}
+
+/* One narrow column with room around it. */
+#body {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 18vh 1.5rem 6rem;
+}
+
+/* ---------- prompts ---------- */
+
+.subtext {
+    min-height: 9rem;
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background-color: var(--sheet);
+    font: 1.125rem/1.6 var(--serif);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Earlier prompts settle back into the page. */
+.subtext.past {
+    min-height: 3.5rem;
+    border-style: dashed;
+    background-color: transparent;
+    color: var(--quiet-ink);
+}
+
+/* ---------- responses ---------- */
+
+.response {
+    margin: 1.75rem 0 3rem;
+    font: 1.625rem/1.35 var(--serif);
+    animation: arrive 1.2s ease-out;
+}
+
+#status {
+    min-height: 1.5rem;
+    margin: 0.75rem 0;
+    color: var(--quiet-ink);
+}
+
+/* ---------- controls ---------- */
+
+#model,
+#subbutton {
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    font: 1rem var(--sans);
+    cursor: pointer;
+}
+
+#model {
+    margin-right: 0.5rem;
+    background-color: transparent;
+    color: inherit;
+}
+
+#subbutton {
+    border-color: transparent;
+    background-color: var(--clay);
+    color: white;
+}
+
+#subbutton:hover {
+    background-color: var(--clay-dark);
+}
+
+#subbutton:disabled {
+    background-color: var(--line);
+    color: var(--quiet-ink);
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+}
+
+/* ---------- motion ---------- */
+
+/* While the page is listening or sounding, the open prompt breathes. */
+#body:has(#subbutton:disabled) .subtext:not(.past) {
+    outline: none;
+    border-color: var(--clay);
+    animation: breathe 2.15s ease-in-out infinite; /* two breaths in 4.3 seconds */
+}
+
+@keyframes breathe {
+    50% { box-shadow: 0 0 0 0.6rem rgb(164 71 43 / 0.14); }
+}
+
+@keyframes arrive {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+}
